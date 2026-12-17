@@ -43,10 +43,14 @@ The path of the installed file is available as output `settings-file`.
   * Maven Central (for artifacts not yet synced to the mirror)
   * Sonatype Central snapshots
   * Apache snapshots
-* Profile `nodejs-proxy` (not active by default): proxy repository to download NodeJS binaries, e.g. for nodejs-maven-plugin. To enable it, add this line to `.mvn/maven.config` of the project:
+* Profile `nodejs-proxy` (not active by default): proxy repository to download NodeJS binaries, e.g. for nodejs-maven-plugin. To enable it, set the environment variable `WCMIO_NODEJS_PROXY` to `true` in the workflow, e.g. for the whole job:
+  ```yaml
+  jobs:
+    build:
+      env:
+        WCMIO_NODEJS_PROXY: true
   ```
-  -Dwcmio.nodejs-proxy=true
-  ```
+  Environment variables are inherited by nested Maven invocations as well (e.g. integration tests with maven-invoker or archetype tests).
 * Servers `sonatype-central` and `sonatype-central-snapshots` with credentials from environment variables `SONATYPE_USERNAME` and `SONATYPE_PASSWORD`.
 
 ## Releasing

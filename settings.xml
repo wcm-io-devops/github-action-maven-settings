@@ -153,11 +153,12 @@
 
     <profile>
       <!-- Proxy repository to download NodeJS binaries, e.g. for nodejs-maven-plugin.
-           Not active by default. Projects that need it enable it in .mvn/maven.config with: -Dwcmio.nodejs-proxy=true -->
+           Not active by default. Projects that need it set the environment variable WCMIO_NODEJS_PROXY=true in their
+           GitHub Actions workflow. Environment variables are inherited by nested Maven invocations as well. -->
       <id>nodejs-proxy</id>
       <activation>
         <property>
-          <name>wcmio.nodejs-proxy</name>
+          <name>env.WCMIO_NODEJS_PROXY</name>
           <value>true</value>
         </property>
       </activation>
