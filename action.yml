@@ -1,0 +1,28 @@
+name: Maven Settings
+description: >-
+  Composite GitHub Action that installs the central Maven settings for wcm.io builds as ~/.m2/settings.xml.
+
+outputs:
+  settings-file:
+    description: Path of the installed Maven settings file
+    value: ${{ steps.install.outputs.settings-file }}
+
+runs:
+  using: composite
+
+  steps:
+    # Installed as user settings (and not passed with -s), so nested Maven invocations
+    # (e.g. integration tests with maven-invoker or archetype tests) use them as well.
+    # An existing ~/.m2/settings.xml (e.g. written by actions/setup-java) is replaced.
+    - name: Install Maven settings
+      id: install
+      run: |
+        settings_file="$HOME/.m2/settings.xml"
+        mkdir -p "$HOME/.m2"
+        if [[ -f "$settings_file" ]]; then
+          echo "Replacing existing $settings_file"
+        fi
+        cp "$GITHUB_ACTION_PATH/settings.xml" "$settings_file"
+        echo "Installed Maven settings to $settings_file"
+        echo "settings-file=$settings_file" >> "$GITHUB_OUTPUT"
+      shell: bash

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommitsDisabled",
+    "github>wcm-io/renovate-config:pin-github-action-digests"
+  ],
+  "labels": ["dependencies"]
+}
